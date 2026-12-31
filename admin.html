@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Baguni 관리자</title>
+<style>
+:root{--green:#496b50;--deep:#2e4734;--bg:#f5f6f1;--line:#e2e6dd;--muted:#747b71}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#222a22;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}.head{background:var(--deep);color:white;padding:22px 0}.headrow{display:flex;align-items:center;justify-content:space-between;gap:15px}.head h1{font-size:22px;margin:0}.head p{font-size:11px;color:#d5dfd2;margin:3px 0}.head a{color:white;font-size:12px}.notice{margin:20px 0;background:#fff8e8;border:1px solid #ead9ae;padding:14px 17px;border-radius:13px;font-size:12px;color:#66552e;line-height:1.6}.tabs{display:flex;gap:8px;margin:20px 0}.tab{border:1px solid var(--line);background:white;padding:10px 17px;border-radius:99px;cursor:pointer;font-weight:800;font-size:12px}.tab.active{background:var(--green);color:white;border-color:var(--green)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}.panel h2{font-size:17px;margin:0 0 15px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#596157}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;font:inherit;font-size:13px;outline:none}.field textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--green);color:white;font-weight:800;font-size:12px;cursor:pointer}.btn.gray{background:#e9ece6;color:#354035}.btn.red{background:#a84e42}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px}.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:10px}.itemactions{display:flex;gap:6px}.itemactions button{font-size:10px;padding:7px 10px}.help{font-size:11px;color:var(--muted);line-height:1.7}.status{font-size:12px;color:var(--green);font-weight:800;margin-left:8px}.hidden{display:none!important}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.item{align-items:flex-start;flex-direction:column}.headrow{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<div class="head"><div class="wrap headrow"><div><h1>I'm Baguni 관리 페이지</h1><p>상품 링크 · 상품 정보 · 생활 꿀팁 관리</p></div><a href="index.html">← 홈페이지 보기</a></div></div>
+<main class="wrap">
+<div class="notice"><b>중요 안내</b><br>이 관리 페이지는 현재 사용 중인 브라우저에 데이터를 저장합니다. 다른 방문자에게 공개하려면 <b>데이터 내보내기</b>로 받은 data.js 파일을 GitHub 저장소에 업로드해야 합니다. 여러 기기에서 동시에 관리하는 서버형 관리자 기능은 포함되어 있지 않습니다.</div>
+<div class="tabs"><button class="tab active" data-tab="products">상품 관리</button><button class="tab" data-tab="tips">정보·꿀팁 관리</button><button class="tab" data-tab="backup">공개·백업</button></div>
+<section id="products" class="tabcontent">
+<div class="panel"><h2 id="productFormTitle">상품 등록</h2><div class="formgrid">
+<div class="field"><label>상품명 *</label><input id="pName" placeholder="예: 손질 과메기 세트"></div>
+<div class="field"><label>카테고리</label><select id="pCategory"><option>먹거리</option><option>패션·악세서리</option><option>주방·생활</option><option>뷰티·건강</option><option>기타 추천템</option></select></div>
+<div class="field"><label>아이콘(이모지)</label><input id="pEmoji" value="🧺" placeholder="예: 🥑"></div>
+<div class="field"><label>상품 이미지 주소(URL)</label><input id="pImage" placeholder="https://..."></div>
+<div class="field full"><label>상품 설명</label><textarea id="pDesc" placeholder="상품의 특징과 유용한 정보를 입력하세요."></textarea></div>
+<div class="field full"><label>상품 상세·구매 링크</label><input id="pUrl" placeholder="https://..."></div>
+<div class="field full"><label>검색 키워드</label><input id="pKeywords" placeholder="예: 과메기, 해산물, 제철"></div>
+</div><div class="actions"><button class="btn" id="saveProduct">상품 저장</button><button class="btn gray" id="cancelProduct">입력 초기화</button><span class="status" id="pStatus"></span></div></div>
+<div class="panel"><h2>등록된 상품</h2><div class="list" id="productList"></div></div>
+</section>
+<section id="tips" class="tabcontent hidden">
+<div class="panel"><h2 id="tipFormTitle">정보·꿀팁 등록</h2><div class="formgrid">
+<div class="field"><label>제목 *</label><input id="tTitle" placeholder="예: 식재료 신선하게 보관하기"></div>
+<div class="field"><label>분류</label><select id="tCategory"><option>먹거리 꿀팁</option><option>쇼핑 꿀팁</option><option>생활 꿀팁</option><option>상품 정보</option><option>요리 레시피</option></select></div>
+<div class="field"><label>아이콘</label><input id="tEmoji" value="💡"></div>
+<div class="field"><label>관련 링크(선택)</label><input id="tUrl" placeholder="https://..."></div>
+<div class="field full"><label>내용 *</label><textarea id="tText" placeholder="방문자에게 전달할 정보와 꿀팁을 작성하세요."></textarea></div>
+</div><div class="actions"><button class="btn" id="saveTip">정보 저장</button><button class="btn gray" id="cancelTip">입력 초기화</button><span class="status" id="tStatus"></span></div></div>
+<div class="panel"><h2>등록된 정보·꿀팁</h2><div class="list" id="tipList"></div></div>
+</section>
+<section id="backup" class="tabcontent hidden">
+<div class="panel"><h2>홈페이지에 공개하기</h2><p class="help">1. 아래 버튼으로 <b>data.js</b> 파일을 다운로드합니다.<br>2. GitHub 저장소에 있는 기존 data.js를 새 파일로 교체합니다.<br>3. Commit changes를 누르면 잠시 후 홈페이지에 반영됩니다.</p><div class="actions"><button class="btn" id="export">data.js 다운로드</button><button class="btn gray" id="jsonExport">백업 JSON 다운로드</button></div></div>
+<div class="panel"><h2>백업 데이터 가져오기</h2><p class="help">이전에 저장한 JSON 백업 파일을 불러올 수 있습니다.</p><input type="file" id="importFile" accept=".json,application/json"><div class="actions"><button class="btn red" id="reset">기본 예시 데이터로 초기화</button></div></div>
+<div class="panel"><h2>현재 저장 방식</h2><p class="help">관리 데이터는 이 브라우저의 localStorage에 저장됩니다. 브라우저 데이터 삭제, 시크릿 모드, 다른 PC/휴대폰에서는 데이터가 공유되지 않습니다. 공개 홈페이지 방문자에게 변경 내용을 보여주려면 data.js를 GitHub에 다시 올려야 합니다. 관리자 페이지 자체에는 로그인/비밀번호 보호가 없으므로 공개 저장소에 올릴 경우 민감한 정보를 입력하지 마세요.</p></div>
+</section>
+</main>
+<script>
+const starter={products:[
+{id:1,name:"손질 과메기 세트",category:"먹거리",emoji:"🐟",description:"곁들임 채소와 함께 즐기는 겨울 별미. 구성과 원산지를 확인해 보세요.",url:"",image:"",keywords:"과메기 해산물 제철"},
+{id:2,name:"데일리 포인트 액세서리",category:"패션·악세서리",emoji:"👜",description:"일상 스타일에 포인트를 더하는 추천 아이템입니다.",url:"",image:"",keywords:"가방 액세서리 패션"},
+{id:3,name:"편리한 주방 아이템",category:"주방·생활",emoji:"🍳",description:"요리와 정리를 조금 더 편리하게 도와주는 아이템입니다.",url:"",image:"",keywords:"주방 요리 생활"},
+{id:4,name:"신선한 제철 식재료",category:"먹거리",emoji:"🦪",description:"제철 식재료의 특징과 활용 방법을 소개합니다.",url:"",image:"",keywords:"굴 식재료 건강 먹거리"}
+],tips:[
+{id:1,title:"식재료 신선하게 보관하기",category:"먹거리 꿀팁",emoji:"🥬",text:"식재료별 보관 방법을 확인하고, 씻기 전·후 보관 원칙을 구분해 보세요.",url:""},
+{id:2,title:"실패 줄이는 온라인 쇼핑 팁",category:"쇼핑 꿀팁",emoji:"🛍️",text:"구매 전 소재, 크기, 배송비, 교환·반품 조건과 실제 후기를 꼼꼼히 확인하세요.",url:""},
+{id:3,title:"주방 정리 아이디어",category:"생활 꿀팁",emoji:"🧺",text:"자주 쓰는 물건은 손이 닿는 곳에, 사용 빈도가 낮은 물건은 구역을 나눠 보관해 보세요.",url:""}
+]};
+let db=load();let editP=null,editT=null;
+function load(){try{return JSON.parse(localStorage.getItem("baguniData"))||structuredClone(starter)}catch(e){return JSON.parse(JSON.stringify(starter))}}
+function persist(){localStorage.setItem("baguniData",JSON.stringify(db));render()}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabcontent").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+function resetP(){editP=null;["pName","pImage","pDesc","pUrl","pKeywords"].forEach(id=>document.getElementById(id).value="");pEmoji.value="🧺";pCategory.value="먹거리";productFormTitle.textContent="상품 등록"}
+function resetT(){editT=null;["tTitle","tUrl","tText"].forEach(id=>document.getElementById(id).value="");tEmoji.value="💡";tCategory.value="먹거리 꿀팁";tipFormTitle.textContent="정보·꿀팁 등록"}
+cancelProduct.onclick=resetP;cancelTip.onclick=resetT;
+saveProduct.onclick=()=>{let name=pName.value.trim();if(!name){alert("상품명을 입력해 주세요.");return}let obj={id:editP??Date.now(),name,category:pCategory.value,emoji:pEmoji.value||"🧺",image:pImage.value.trim(),description:pDesc.value.trim(),url:pUrl.value.trim(),keywords:pKeywords.value.trim()};if(editP!==null)db.products=db.products.map(x=>x.id===editP?obj:x);else db.products.unshift(obj);persist();resetP();pStatus.textContent="저장되었습니다."};
+saveTip.onclick=()=>{let title=tTitle.value.trim(),text=tText.value.trim();if(!title||!text){alert("제목과 내용을 입력해 주세요.");return}let obj={id:editT??Date.now(),title,category:tCategory.value,emoji:tEmoji.value||"💡",text,url:tUrl.value.trim()};if(editT!==null)db.tips=db.tips.map(x=>x.id===editT?obj:x);else db.tips.unshift(obj);persist();resetT();tStatus.textContent="저장되었습니다."};
+function render(){productList.innerHTML=db.products.map(x=>`<div class="item"><div><strong>${esc(x.emoji)} ${esc(x.name)}</strong><small>${esc(x.category)} · ${x.url?"링크 등록됨":"링크 미등록"}</small></div><div class="itemactions"><button class="btn gray" onclick="editProduct(${x.id})">수정</button><button class="btn red" onclick="delProduct(${x.id})">삭제</button></div></div>`).join("")||"등록된 상품이 없습니다.";tipList.innerHTML=db.tips.map(x=>`<div class="item"><div><strong>${esc(x.emoji)} ${esc(x.title)}</strong><small>${esc(x.category)}</small></div><div class="itemactions"><button class="btn gray" onclick="editTip(${x.id})">수정</button><button class="btn red" onclick="delTip(${x.id})">삭제</button></div></div>`).join("")||"등록된 정보가 없습니다."}
+window.editProduct=id=>{let x=db.products.find(v=>v.id===id);editP=id;pName.value=x.name;pCategory.value=x.category;pEmoji.value=x.emoji;pImage.value=x.image;pDesc.value=x.description;pUrl.value=x.url;pKeywords.value=x.keywords;productFormTitle.textContent="상품 수정";window.scrollTo({top:0,behavior:"smooth"})};
+window.delProduct=id=>{if(confirm("이 상품을 삭제할까요?")){db.products=db.products.filter(x=>x.id!==id);persist()}};
+window.editTip=id=>{let x=db.tips.find(v=>v.id===id);editT=id;tTitle.value=x.title;tCategory.value=x.category;tEmoji.value=x.emoji;tText.value=x.text;tUrl.value=x.url;tipFormTitle.textContent="정보·꿀팁 수정";window.scrollTo({top:0,behavior:"smooth"})};
+window.delTip=id=>{if(confirm("이 정보를 삭제할까요?")){db.tips=db.tips.filter(x=>x.id!==id);persist()}};
+function download(name,content,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+export.onclick=()=>download("data.js","window.BAGUNI_DATA = "+JSON.stringify(db,null,2)+";","text/javascript;charset=utf-8");
+jsonExport.onclick=()=>download("baguni-backup.json",JSON.stringify(db,null,2),"application/json");
+importFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.products)||!Array.isArray(obj.tips))throw Error();db=obj;persist();alert("백업 데이터를 불러왔습니다.")}catch(err){alert("올바른 맛바구니 백업 JSON 파일이 아닙니다.")}e.target.value=""};
+reset.onclick=()=>{if(confirm("모든 관리 데이터를 기본 예시로 초기화할까요?")){db=JSON.parse(JSON.stringify(starter));persist();resetP();resetT()}};
+render();
+</script></body></html>
